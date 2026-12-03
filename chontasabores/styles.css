@@ -1,0 +1,2558 @@
+/* ==========================================================================
+   CHONTASABORES S.A.S. — SHOWCASE INTERACTIVO DE PRODUCCIÓN & BRANDING
+   Estándar de Alta Gala: Impeccable Design System & Anti-Slop Guidelines
+   Desarrollado por Tambonito Agencia (Alianza Smith + Daniel)
+   ========================================================================== */
+
+/* ==========================================================================
+   RESET & BASE TOKENS (CONSUMO DIRECTO CHONTASABORES)
+   ========================================================================== */
+:root {
+  /* 60% — Superficies y Fondos Nobles de Papel Kraft & Marfil */
+  --chonta-bg-canvas: #FAF6ED;
+  --chonta-bg-surface: #FFFFFF;
+  --chonta-bg-subtle: #F4EFE3;
+  --chonta-bg-dark: #16241C;
+  --chonta-bg-darker: #0E1712;
+  
+  /* 30% — Identidad Territorial & Naturaleza (Verde Selva & Cacao) */
+  --chonta-verde-selva: #264332;
+  --chonta-verde-bosque: #1A3124;
+  --chonta-verde-suave: #3C634B;
+  --chonta-cacao-puro: #4A2411;
+  --chonta-tierra-caucana: #331A0C;
+  
+  /* 10% — Puntos de Acento y Conversión (Ocre Chontaduro Maduro & Oro) */
+  --chonta-ocre-maduro: #D96523;
+  --chonta-ocre-hover: #BF5316;
+  --chonta-amarillo-pulpa: #EFA638;
+  --chonta-dorado: #C6923B;
+  
+  /* Tipografías y Contrastes de Lectura Certificados WCAG AAA / AA */
+  --chonta-text-main: #24140E;       /* Contraste > 10:1 en canvas (AAA) */
+  --chonta-text-secondary: #4A372E;  /* Contraste > 7:1 en canvas (AAA) */
+  --chonta-text-muted: #5C483D;      /* Contraste > 5.5:1 en canvas (AA) */
+  --chonta-text-light: #FBF8EE;
+  --chonta-footer-text: #B8CBC0;     /* Contraste > 7:1 en fondo nocturno */
+  --chonta-footer-subtle: #8FA695;   /* Contraste > 4.6:1 en fondo nocturno */
+
+  /* Bordes & Enfoques */
+  --chonta-border-subtle: #E6DCCB;
+  --chonta-border-focus: #D96523;
+
+  /* Fuentes Tipográficas */
+  --chonta-font-serif: 'Playfair Display', Georgia, serif;
+  --chonta-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --chonta-font-mono: ui-monospace, 'JetBrains Mono', monospace;
+
+  /* Sombras Multicapa Orgánicas con Tinte Cálido de Marca */
+  --chonta-shadow-card: 0 4px 16px rgba(36, 20, 14, 0.04), 0 12px 32px rgba(36, 20, 14, 0.06);
+  --chonta-shadow-elevated: 0 8px 24px rgba(36, 20, 14, 0.08), 0 20px 48px rgba(36, 20, 14, 0.12);
+  --chonta-shadow-gold: 0 8px 30px rgba(217, 101, 35, 0.25), 0 0 12px rgba(239, 166, 56, 0.15);
+
+  /* Radios de Curvatura */
+  --chonta-radius-sm: 6px;
+  --chonta-radius-md: 12px;
+  --chonta-radius-lg: 20px;
+  --chonta-radius-full: 9999px;
+
+  /* Transición Canónica Suave */
+  --chonta-transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   RESET GENERAL Y BASE
+   ========================================================================== */
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+::selection {
+  background-color: var(--chonta-ocre-maduro);
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--chonta-bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--chonta-verde-suave);
+  border-radius: 5px;
+}
+
+body {
+  background-color: var(--chonta-bg-canvas);
+  color: var(--chonta-text-main);
+  font-family: var(--chonta-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Accesibilidad de foco universal */
+:focus-visible {
+  outline: 3px solid var(--chonta-border-focus);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   UTILIDADES & CLASES REUTILIZABLES (ELIMINACIÓN DE INLINE STYLES)
+   ========================================================================== */
+.section-subtle {
+  background-color: var(--chonta-bg-subtle);
+}
+
+.spec-badge-danger {
+  color: #991B1B;
+  background-color: #FEE2E2;
+  border: 1px solid #FCA5A5;
+}
+
+.icon-inline-svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.store-icon-svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--chonta-verde-selva);
+}
+
+.calc-action-wrap {
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS & ESPACIADO MODULAR
+   ========================================================================== */
+.showcase-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 96px 0;
+}
+
+/* ==========================================================================
+   ESTACIÓN 1: HERO INMERSIVO (ILUSTRACIÓN ANCESTRAL & GLASSMORPHISM FLOTANTE)
+   ========================================================================== */
+.hero-showcase {
+  position: relative;
+  background-color: var(--chonta-bg-darker);
+  color: var(--chonta-text-light);
+  padding: 104px 0 114px;
+  text-align: center;
+  border-bottom: 6px solid var(--chonta-ocre-maduro);
+  overflow: hidden;
+}
+
+/* Ilustración de Cosecha & Tradición incrustada en el fondo */
+.hero-showcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/branding/fondo_tradicion_chontaduro_hero.webp');
+  background-position: center 30%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.42;
+  filter: saturate(120%) contrast(105%);
+  transform: scale(1.02);
+  transition: transform 8s ease, opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Gradiente atmosférico multicapa para proteger legibilidad (WCAG AAA) */
+.hero-showcase::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 50% 25%, rgba(34, 59, 45, 0.72) 0%, rgba(22, 36, 28, 0.86) 55%, var(--chonta-bg-darker) 100%),
+    linear-gradient(180deg, rgba(14, 23, 18, 0.55) 0%, transparent 45%, rgba(14, 23, 18, 0.88) 85%, var(--chonta-bg-darker) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-showcase .showcase-container {
+  position: relative;
+  z-index: 3;
+}
+
+/* Logo en el centro flotando sin contenedor circular con Glassmorphism */
+.hero-brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 34px;
+  padding: 18px 34px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 48px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 280px;
+}
+
+.hero-brand-emblem:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(239, 166, 56, 0.6);
+  box-shadow: 
+    0 28px 64px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(217, 101, 35, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.hero-brand-emblem img {
+  width: auto;
+  max-width: 190px;
+  height: auto;
+  max-height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  border-radius: 0;
+  transition: transform 0.3s ease;
+}
+
+.hero-title {
+  font-family: var(--chonta-font-serif);
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.12;
+  margin-bottom: 24px;
+  color: #FFFFFF;
+}
+
+.hero-title span {
+  color: var(--chonta-amarillo-pulpa);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  color: #D6E4DA;
+  max-width: 840px;
+  margin: 0 auto;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   ESTACIÓN 2: STORYTELLING & FUNDAMENTO ESTRATÉGICO (EDITORIAL ANTI-SLOP)
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 56px;
+}
+
+.section-title {
+  font-family: var(--chonta-font-serif);
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--chonta-verde-selva);
+  line-height: 1.2;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.section-desc {
+  font-size: 16.5px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.6;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.story-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  padding: 40px 32px;
+  box-shadow: var(--chonta-shadow-card);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--chonta-shadow-elevated);
+}
+
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--chonta-verde-selva);
+}
+
+.story-card.accent-card::before {
+  background: var(--chonta-ocre-maduro);
+}
+
+.story-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--chonta-bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  color: var(--chonta-verde-selva);
+}
+
+.story-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.story-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: var(--chonta-text-main);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.story-text {
+  font-size: 15px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   ESTACIÓN 3: VITRINA DE PRODUCTOS (TABS INTERACTIVOS & PRENSA)
+   ========================================================================== */
+.showcase-tabs-nav {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-secondary);
+  border: 1px solid var(--chonta-border-subtle);
+  padding: 14px 26px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-btn:hover {
+  background: #EBE2D2;
+  color: var(--chonta-text-main);
+  transform: translateY(-2px);
+}
+
+.tab-btn:active {
+  transform: scale(0.98);
+}
+
+.tab-btn.active {
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  border-color: var(--chonta-verde-selva);
+  box-shadow: 0 6px 20px rgba(38, 67, 50, 0.28);
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+
+.gallery-grid-b2b {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 880px) {
+  .gallery-grid-b2b {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallery-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  overflow: hidden;
+  box-shadow: var(--chonta-shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--chonta-shadow-elevated);
+}
+
+.gallery-media {
+  position: relative;
+  background: #111;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.gallery-media-portrait {
+  aspect-ratio: 3/4;
+}
+
+.gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-card:hover .gallery-media img {
+  transform: scale(1.05);
+}
+
+.gallery-content {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.gallery-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 21px;
+  color: var(--chonta-text-main);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.gallery-desc {
+  font-size: 14px;
+  color: var(--chonta-text-secondary);
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.specs-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--chonta-border-subtle);
+}
+
+.spec-badge {
+  font-size: 11.5px;
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-verde-selva);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MÓDULO DE INTEGRACIÓN TEXTIL & STAND FERIA GASTRONÓMICA
+   ========================================================================== */
+.textile-banner {
+  background: linear-gradient(135deg, #1A3124 0%, var(--chonta-verde-selva) 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-md);
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--chonta-shadow-card);
+}
+
+@media (max-width: 860px) {
+  .textile-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+  }
+}
+
+.textile-banner-content h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.textile-banner-content p {
+  font-size: 14.5px;
+  color: #D6E6DB;
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+.textile-banner-badge {
+  background: var(--chonta-ocre-maduro);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(217, 101, 35, 0.35);
+  flex-shrink: 0;
+}
+
+.textile-subheading {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: var(--chonta-verde-selva);
+  margin: 48px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+}
+
+.textile-subheading::after {
+  content: '';
+  flex-grow: 1;
+  height: 1px;
+  background: var(--chonta-border-subtle);
+}
+
+.stand-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+@media (max-width: 900px) {
+  .stand-gallery-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SUB-NAVEGACIÓN TEXTIL INTERACTIVA & COTIZACIÓN OFICIAL TB-COT-0021
+   ========================================================================== */
+.textile-subnav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.textile-pill-btn {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  color: var(--chonta-text-secondary);
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.textile-pill-btn:hover {
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-main);
+  border-color: var(--chonta-ocre-maduro);
+  transform: translateY(-1px);
+}
+
+.textile-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.textile-pill-btn.active {
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  border-color: var(--chonta-verde-selva);
+  box-shadow: 0 4px 16px rgba(38, 67, 50, 0.25);
+}
+
+.textile-view-pane {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.textile-view-pane.active {
+  display: block;
+}
+
+/* ==========================================================================
+   SUB-NAVEGACIÓN LITOGRÁFICA & GRAN FORMATO (VOLANTES, TALONARIOS & DISPLAY)
+   ========================================================================== */
+.litho-subnav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.litho-pill-btn {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  color: var(--chonta-text-secondary);
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.litho-pill-btn:hover {
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-main);
+  border-color: var(--chonta-ocre-maduro);
+  transform: translateY(-1px);
+}
+
+.litho-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.litho-pill-btn.active {
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  border-color: var(--chonta-verde-selva);
+  box-shadow: 0 4px 16px rgba(38, 67, 50, 0.25);
+}
+
+.litho-view-pane {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.litho-view-pane.active {
+  display: block;
+}
+
+.litho-banner {
+  background: linear-gradient(135deg, #24140E 0%, #3D2214 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-md);
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--chonta-shadow-card);
+}
+
+@media (max-width: 860px) {
+  .litho-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+  }
+}
+
+.litho-banner-content h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.litho-banner-content p {
+  font-size: 14.5px;
+  color: #F0E6D8;
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+.litho-banner-badge {
+  background: var(--chonta-amarillo-pulpa);
+  color: #24140E;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(239, 166, 56, 0.35);
+  flex-shrink: 0;
+}
+
+/* Escenarios Climatológicos Popayán: Día vs Noche */
+.climate-shift-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 860px) {
+  .climate-shift-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.climate-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--chonta-shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.climate-card.night-mode {
+  background: linear-gradient(180deg, #16241C 0%, #0E1712 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.climate-card.night-mode .gallery-title {
+  color: #FFFFFF;
+}
+
+.climate-card.night-mode .gallery-desc {
+  color: #D3E0D6;
+}
+
+.climate-card.night-mode .spec-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--chonta-amarillo-pulpa);
+}
+
+/* Desglose Cotizado Módulo C (TB-COT-0021) */
+.textile-quote-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  padding: 44px;
+  box-shadow: var(--chonta-shadow-elevated);
+  margin-top: 36px;
+}
+
+@media (max-width: 768px) {
+  .textile-quote-card {
+    padding: 24px 18px;
+  }
+}
+
+.quote-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--chonta-ocre-maduro);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quote-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 24px;
+  color: var(--chonta-verde-selva);
+  font-weight: 700;
+}
+
+.quote-id-badge {
+  font-family: var(--chonta-font-mono);
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-main);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--chonta-border-subtle);
+}
+
+.quote-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  min-width: 580px;
+}
+
+.quote-table th {
+  text-align: left;
+  padding: 14px;
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-main);
+  font-weight: 700;
+  border-bottom: 2px solid var(--chonta-border-subtle);
+}
+
+.quote-table td {
+  padding: 14px;
+  border-bottom: 1px solid #EFEAE0;
+  color: var(--chonta-text-secondary);
+}
+
+.quote-table td strong {
+  color: var(--chonta-text-main);
+}
+
+.quote-table tr:hover td {
+  background: #FCF9F3;
+}
+
+.quote-total-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--chonta-bg-dark);
+  color: #FFFFFF;
+  padding: 26px 32px;
+  border-radius: var(--chonta-radius-md);
+  margin-top: 24px;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.quote-total-info span {
+  display: block;
+  font-size: 13px;
+  color: #C0D3C5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.quote-total-info strong {
+  font-family: var(--chonta-font-mono);
+  font-size: 28px;
+  color: var(--chonta-amarillo-pulpa);
+}
+
+.btn-quote-whatsapp {
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+}
+
+.btn-quote-whatsapp:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+}
+
+.btn-quote-whatsapp:active {
+  transform: translateY(1px);
+}
+
+/* Tab Catálogo B2B Feature Card */
+.catalog-feature-card {
+  justify-content: center;
+  padding: 48px;
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  box-shadow: var(--chonta-shadow-card);
+}
+
+.catalog-feature-icon {
+  background: #EBF5EE;
+  color: var(--chonta-verde-selva);
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.catalog-feature-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.catalog-feature-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 26px;
+  margin-bottom: 14px;
+  color: var(--chonta-text-main);
+  font-weight: 700;
+}
+
+.catalog-feature-desc {
+  font-size: 15px;
+  margin-bottom: 28px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.65;
+}
+
+.catalog-feature-btn {
+  text-align: center;
+  text-decoration: none;
+  width: fit-content;
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   SUB-NAVEGACIÓN FRASCOS EN VIDRIO & RENDERS 3D
+   ========================================================================== */
+.jars-banner {
+  background: linear-gradient(135deg, #172B20 0%, var(--chonta-verde-selva) 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-md);
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--chonta-shadow-card);
+}
+
+@media (max-width: 860px) {
+  .jars-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+  }
+}
+
+.jars-banner-content h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.jars-banner-content p {
+  font-size: 14.5px;
+  color: #D6E6DB;
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+.jars-banner-badge {
+  background: var(--chonta-ocre-maduro);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(217, 101, 35, 0.35);
+  flex-shrink: 0;
+}
+
+.jars-subnav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.jars-pill-btn {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  color: var(--chonta-text-secondary);
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jars-pill-btn:hover {
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-main);
+  border-color: var(--chonta-ocre-maduro);
+  transform: translateY(-1px);
+}
+
+.jars-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.jars-pill-btn.active {
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  border-color: var(--chonta-verde-selva);
+  box-shadow: 0 4px 16px rgba(38, 67, 50, 0.25);
+}
+
+.jars-view-pane {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.jars-view-pane.active {
+  display: block;
+}
+
+/* ==========================================================================
+   ENCAJE Y ENCUADRE DE ALTA FIDELIDAD: RENDERS 3D & ETIQUETAS
+   ========================================================================== */
+#jars-view-renders .gallery-media {
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+  overflow: hidden;
+}
+
+#jars-view-renders .gallery-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  filter: drop-shadow(0 14px 26px rgba(36, 20, 14, 0.1));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#jars-view-renders .gallery-card:hover .gallery-media img {
+  transform: scale(1.05) translateY(-4px);
+  filter: drop-shadow(0 20px 34px rgba(36, 20, 14, 0.16));
+}
+
+#jars-view-renders .gallery-card {
+  background: #FFFFFF;
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--chonta-shadow-card);
+}
+
+#jars-view-renders .gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--chonta-ocre-maduro);
+  box-shadow: var(--chonta-shadow-elevated);
+}
+
+#jars-view-chroma .gallery-media {
+  aspect-ratio: 16 / 9;
+  background: #FAF8F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+#jars-view-chroma .gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 6px 16px rgba(36, 20, 14, 0.08));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#jars-view-chroma .gallery-card:hover .gallery-media img {
+  transform: scale(1.03);
+}
+
+/* Vistas Dos Caras Arequipe (1:1 Encadre Exacto) */
+#jars-view-doscaras .gallery-media {
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+  overflow: hidden;
+}
+
+#jars-view-doscaras .gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#jars-view-doscaras .gallery-card:hover .gallery-media img {
+  transform: scale(1.03);
+}
+
+/* Auditoría de Encuadre: Textil (1:1 y Portrait sin recorte), Litografía (1:1), Catálogo Editorial (contain) */
+#textile-view-climate .gallery-media {
+  aspect-ratio: 1 / 1;
+}
+
+#textile-view-climate .gallery-media img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+#textile-view-garments .gallery-media {
+  aspect-ratio: 1 / 1;
+  background: #FAF8F5;
+  padding: 12px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+#textile-view-garments .gallery-media img {
+  object-fit: contain;
+  object-position: center;
+}
+
+#tab-litografia .gallery-media {
+  aspect-ratio: 1 / 1;
+  background: #FAF8F5;
+}
+
+#tab-catalogo .gallery-media {
+  aspect-ratio: 4 / 3;
+  background: #FAF8F5;
+  padding: 8px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+#tab-catalogo .gallery-media img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ==========================================================================
+   BRAND BOARD VISUAL 01 / 02 / 03 / 04 & DIAGNÓSTICO INICIAL UNIFICADO (AF9)
+   ========================================================================== */
+.brand-board-section {
+  background: linear-gradient(180deg, var(--chonta-bg-surface) 0%, var(--chonta-bg-canvas) 100%);
+  border-top: 1px solid var(--chonta-border-subtle);
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+.diag-unified-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  padding: 36px;
+  box-shadow: var(--chonta-shadow-card);
+  margin-bottom: 40px;
+}
+
+.diag-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--chonta-border-subtle);
+  margin-bottom: 28px;
+}
+
+.diag-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 24px;
+  color: var(--chonta-verde-selva);
+  font-weight: 700;
+}
+
+.diag-badge {
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--chonta-radius-full);
+  letter-spacing: 0.04em;
+}
+
+.diag-scores-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 768px) {
+  .diag-unified-card {
+    padding: 24px 18px;
+  }
+  .diag-scores-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diag-score-box {
+  background: var(--chonta-bg-canvas);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  padding: 20px 22px;
+}
+
+.diag-score-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--chonta-text-main);
+}
+
+.diag-score-value {
+  font-family: var(--chonta-font-mono);
+  font-size: 16px;
+  color: var(--chonta-ocre-maduro);
+}
+
+.diag-score-value.projected {
+  color: var(--chonta-verde-selva);
+}
+
+.score-track {
+  width: 100%;
+  height: 12px;
+  background: #E8DFCF;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.score-fill-34 {
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--chonta-ocre-maduro) 0%, var(--chonta-amarillo-pulpa) 100%);
+  border-radius: 999px;
+}
+
+.score-fill-88 {
+  width: 88%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--chonta-verde-selva) 0%, #3C634B 100%);
+  border-radius: 999px;
+}
+
+.diag-score-note {
+  font-size: 13px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.5;
+}
+
+.diag-findings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.diag-finding-item {
+  background: #FCF9F2;
+  border-left: 4px solid var(--chonta-ocre-maduro);
+  padding: 14px 16px;
+  border-radius: 6px;
+}
+
+.diag-finding-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--chonta-text-main);
+  margin-bottom: 4px;
+}
+
+.diag-finding-item span {
+  font-size: 12.5px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.45;
+  display: block;
+}
+
+.brand-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .brand-board-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bb-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  padding: 30px;
+  box-shadow: var(--chonta-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bb-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+  padding-bottom: 12px;
+}
+
+.bb-index {
+  font-family: var(--chonta-font-mono);
+  font-weight: 800;
+  font-size: 13px;
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.bb-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 20px;
+  color: var(--chonta-text-main);
+  font-weight: 700;
+}
+
+.bb-emblem-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .bb-emblem-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bb-logo-box {
+  background: #16241C;
+  border-radius: var(--chonta-radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+}
+
+.bb-logo-box img {
+  max-width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+.bb-botanical-photo {
+  border-radius: var(--chonta-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--chonta-border-subtle);
+  aspect-ratio: 1 / 1;
+}
+
+.bb-botanical-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bb-equation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bb-eq-step {
+  background: var(--chonta-bg-canvas);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-sm);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--chonta-text-secondary);
+}
+
+.bb-eq-step strong {
+  color: var(--chonta-verde-selva);
+}
+
+.bb-eq-result {
+  background: linear-gradient(135deg, var(--chonta-verde-selva) 0%, var(--chonta-cacao-puro) 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-sm);
+  padding: 14px 16px;
+  font-family: var(--chonta-font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.swatch-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .swatch-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.swatch-capsule {
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  overflow: hidden;
+  background: var(--chonta-bg-surface);
+}
+
+.swatch-color {
+  height: 76px;
+  width: 100%;
+}
+
+.swatch-marfil {
+  background: #FAF6ED;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+.swatch-selva {
+  background: #264332;
+}
+
+.swatch-cacao {
+  background: #4A2411;
+}
+
+.swatch-ocre {
+  background: #D96523;
+}
+
+.swatch-pulpa {
+  background: #EFA638;
+}
+
+.swatch-meta {
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.swatch-meta strong {
+  display: block;
+  font-family: var(--chonta-font-mono);
+  font-size: 11px;
+  color: var(--chonta-text-main);
+}
+
+.swatch-meta span {
+  display: block;
+  font-size: 11px;
+  color: var(--chonta-text-secondary);
+}
+
+.typo-specimen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .typo-specimen-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.typo-sample-box {
+  background: var(--chonta-bg-canvas);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  padding: 18px;
+}
+
+.typo-glyph-serif {
+  font-family: var(--chonta-font-serif);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--chonta-verde-selva);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.typo-glyph-sans {
+  font-family: var(--chonta-font-sans);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--chonta-cacao-puro);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.typo-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chonta-text-main);
+  margin-bottom: 4px;
+}
+
+.typo-role {
+  font-size: 12px;
+  color: var(--chonta-text-secondary);
+}
+
+/* ==========================================================================
+   TARJETA HORIZONTAL DOYPACK DOS CARAS & HOJA DE RUTA DE OPORTUNIDADES
+   ========================================================================== */
+.doypack-feature-wide {
+  background: #FFFFFF;
+  border: 2px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  box-shadow: var(--chonta-shadow-elevated);
+}
+
+@media (max-width: 900px) {
+  .doypack-feature-wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doypack-feature-media {
+  background: #FBF9F5;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  border-right: 1px solid var(--chonta-border-subtle);
+}
+
+@media (max-width: 900px) {
+  .doypack-feature-media {
+    border-right: none;
+    border-bottom: 1px solid var(--chonta-border-subtle);
+  }
+}
+
+.doypack-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.opportunities-section {
+  background: linear-gradient(180deg, #FAF6ED 0%, #F3ECE0 100%);
+  border-top: 1px solid var(--chonta-border-subtle);
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.tier-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  padding: 30px;
+  box-shadow: var(--chonta-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 5px solid var(--chonta-verde-selva);
+}
+
+.tier-card.tier-highlight {
+  border-top-color: var(--chonta-ocre-maduro);
+}
+
+.tier-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-verde-selva);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.tier-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 21px;
+  color: var(--chonta-text-main);
+  font-weight: 700;
+}
+
+.tier-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.5;
+}
+
+.tier-list li strong {
+  color: var(--chonta-text-main);
+}
+
+.tier-investment {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--chonta-border-subtle);
+  font-family: var(--chonta-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chonta-ocre-maduro);
+}
+
+.regulatory-alert-strip {
+  background: var(--chonta-bg-surface);
+  border: 1px solid #E5B97A;
+  border-left: 6px solid var(--chonta-ocre-maduro);
+  border-radius: var(--chonta-radius-md);
+  padding: 24px 28px;
+  box-shadow: var(--chonta-shadow-card);
+}
+
+.regulatory-alert-strip h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 19px;
+  color: var(--chonta-cacao-puro);
+  margin-bottom: 10px;
+}
+
+.regulatory-alert-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  font-size: 13.5px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.5;
+}
+
+.regulatory-alert-list strong {
+  color: var(--chonta-text-main);
+}
+
+/* ==========================================================================
+   MÓDULO DESTACADO BOLSAS DOYPACKS (HARINA 3 TALLAS & CHOCOLATE 2 TALLAS)
+   ========================================================================== */
+.doypacks-banner {
+  background: linear-gradient(135deg, #3D2210 0%, var(--chonta-cacao-puro) 55%, var(--chonta-verde-selva) 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-md);
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--chonta-shadow-card);
+}
+
+@media (max-width: 860px) {
+  .doypacks-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+  }
+}
+
+.doypacks-banner-content h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.doypacks-banner-content p {
+  font-size: 14.5px;
+  color: #F2E6DA;
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+.doypacks-banner-badge {
+  background: var(--chonta-amarillo-pulpa);
+  color: #24140E;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(239, 166, 56, 0.35);
+  flex-shrink: 0;
+}
+
+#tab-mobiliario .gallery-media {
+  aspect-ratio: 16 / 9;
+}
+
+.doypacks-spotlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 920px) {
+  .doypacks-spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doypack-hero-card {
+  background: #FFFFFF;
+  border: 2px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--chonta-shadow-elevated);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doypack-hero-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--chonta-ocre-maduro);
+  box-shadow: var(--chonta-shadow-gold);
+}
+
+.doypack-hero-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #FBF9F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--chonta-border-subtle);
+  overflow: hidden;
+}
+
+.doypack-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 12px 24px rgba(36, 20, 14, 0.1));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doypack-hero-card:hover .doypack-hero-media img {
+  transform: scale(1.04);
+}
+
+.doypack-sku-breakdown {
+  background: var(--chonta-bg-canvas);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-sm);
+  padding: 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doypack-sku-breakdown-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--chonta-verde-selva);
+  margin-bottom: 2px;
+}
+
+.doypack-sku-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--chonta-border-subtle);
+}
+
+.doypack-sku-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.doypack-sku-name {
+  font-weight: 700;
+  color: var(--chonta-text-main);
+}
+
+.doypack-sku-detail {
+  color: var(--chonta-text-secondary);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   SUB-NAVEGACIÓN CATÁLOGO B2B & REDISEÑO EDITORIAL
+   ========================================================================== */
+.catalog-banner {
+  background: linear-gradient(135deg, #30170A 0%, var(--chonta-cacao-puro) 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-md);
+  padding: 32px 36px;
+  margin-bottom: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  box-shadow: var(--chonta-shadow-card);
+}
+
+@media (max-width: 860px) {
+  .catalog-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+  }
+}
+
+.catalog-banner-content h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 22px;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.catalog-banner-content p {
+  font-size: 14.5px;
+  color: #F2E3DA;
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+.catalog-banner-badge {
+  background: var(--chonta-amarillo-pulpa);
+  color: #24140E;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 30px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(239, 166, 56, 0.35);
+  flex-shrink: 0;
+}
+
+.catalog-subnav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.catalog-pill-btn {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  color: var(--chonta-text-secondary);
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalog-pill-btn:hover {
+  background: var(--chonta-bg-subtle);
+  color: var(--chonta-text-main);
+  border-color: var(--chonta-ocre-maduro);
+  transform: translateY(-1px);
+}
+
+.catalog-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.catalog-pill-btn.active {
+  background: var(--chonta-cacao-puro);
+  color: #FFFFFF;
+  border-color: var(--chonta-cacao-puro);
+  box-shadow: 0 4px 16px rgba(74, 36, 17, 0.3);
+}
+
+.catalog-view-pane {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.catalog-view-pane.active {
+  display: block;
+}
+
+/* Auditoría Antes vs Después */
+.audit-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 860px) {
+  .audit-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.audit-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--chonta-shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.audit-card.before {
+  border-color: #E2B6B6;
+}
+
+.audit-card.after {
+  border-color: #A3C9B0;
+}
+
+.audit-points-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.audit-point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--chonta-text-secondary);
+}
+
+.audit-point-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.audit-point-icon.danger {
+  background: #FCE8E8;
+  color: #C5221F;
+}
+
+.audit-point-icon.success {
+  background: #E6F4EA;
+  color: #137333;
+}
+
+/* ==========================================================================
+   ESTACIÓN 4: SIMULADOR INTERACTIVO "WOW" (CALCULADORA MAYORISTA B2B)
+   ========================================================================== */
+.calc-section {
+  background: linear-gradient(180deg, #FAF6ED 0%, #F1E9DA 100%);
+  border-top: 1px solid var(--chonta-border-subtle);
+  border-bottom: 1px solid var(--chonta-border-subtle);
+}
+
+.calc-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-lg);
+  padding: 44px;
+  box-shadow: var(--chonta-shadow-elevated);
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 44px;
+}
+
+@media (max-width: 900px) {
+  .calc-card { padding: 28px; }
+  .calc-grid { grid-template-columns: 1fr; }
+}
+
+.calc-inputs h4, .calc-results h4 {
+  font-family: var(--chonta-font-serif);
+  font-size: 21px;
+  color: var(--chonta-verde-selva);
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--chonta-ocre-maduro);
+  padding-bottom: 10px;
+  font-weight: 700;
+}
+
+.calc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed #EDE5D5;
+  gap: 16px;
+}
+
+.calc-item label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--chonta-text-main);
+  flex-grow: 1;
+}
+
+.calc-item label small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--chonta-text-secondary);
+  margin-top: 2px;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.qty-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--chonta-bg-subtle);
+  border: 1px solid var(--chonta-border-subtle);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: var(--chonta-text-main);
+}
+
+.qty-btn:hover {
+  background: var(--chonta-ocre-maduro);
+  color: #FFFFFF;
+  border-color: var(--chonta-ocre-maduro);
+  transform: translateY(-1px);
+}
+
+.qty-btn:active {
+  transform: scale(0.95);
+}
+
+.qty-input {
+  width: 52px;
+  height: 44px;
+  min-height: 44px;
+  text-align: center;
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: var(--chonta-font-mono);
+  background: var(--chonta-bg-surface);
+  color: var(--chonta-text-main);
+}
+
+.calc-results {
+  background: var(--chonta-bg-dark);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-md);
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.calc-results h4 {
+  color: var(--chonta-amarillo-pulpa);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 14.5px;
+  color: #D6E6DB;
+}
+
+.result-row strong {
+  color: #FFFFFF;
+  font-family: var(--chonta-font-mono);
+  font-size: 15.5px;
+}
+
+.result-row.total {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 18px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.result-row.total span:last-child {
+  color: var(--chonta-amarillo-pulpa);
+  font-family: var(--chonta-font-mono);
+  font-size: 24px;
+}
+
+.margin-highlight {
+  background: rgba(217, 101, 35, 0.22);
+  border: 1px solid var(--chonta-ocre-maduro);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  margin: 20px 0;
+  font-size: 13.5px;
+  color: #FFF0E4;
+}
+
+.margin-highlight strong {
+  color: var(--chonta-amarillo-pulpa);
+  font-size: 17px;
+}
+
+.btn-calc-order {
+  display: block;
+  background: #25D366;
+  color: #FFFFFF;
+  text-align: center;
+  font-weight: 700;
+  padding: 16px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 15px;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
+  transition: all 0.25s var(--chonta-transition);
+  min-height: 44px;
+}
+
+.btn-calc-order:hover {
+  background: #20BA5A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+}
+
+.btn-calc-order:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   ESTACIÓN 5: ACABADOS DE PREPRENSA & MATERIAS PRIMAS (DE-CARDIFIED)
+   ========================================================================== */
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.material-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  padding: 30px;
+  border-left: 5px solid var(--chonta-verde-selva);
+  box-shadow: var(--chonta-shadow-card);
+  transition: transform 0.25s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-3px);
+  border-left-color: var(--chonta-ocre-maduro);
+}
+
+.material-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--chonta-ocre-maduro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.material-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 19px;
+  color: var(--chonta-text-main);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.material-desc {
+  font-size: 14px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   ESTACIÓN 6: RED DE PUNTOS EN POPAYÁN (CON ICONOS SVG DE ALTA GALA)
+   ========================================================================== */
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.store-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  padding: 28px;
+  box-shadow: var(--chonta-shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.store-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--chonta-shadow-elevated);
+}
+
+.store-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--chonta-bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--chonta-verde-selva);
+  transition: background 0.2s, color 0.2s;
+}
+
+.store-card:hover .store-icon-wrap {
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+}
+
+.store-card:hover .store-icon-wrap svg {
+  fill: #FFFFFF;
+}
+
+.store-name {
+  font-family: var(--chonta-font-serif);
+  font-size: 19px;
+  color: var(--chonta-verde-selva);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.store-loc {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chonta-ocre-maduro);
+  margin-bottom: 10px;
+}
+
+.store-desc {
+  font-size: 13.5px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   ESTACIÓN 7: ROADMAP EN 3 PASOS & CIERRE COMERCIAL
+   ========================================================================== */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  margin-bottom: 64px;
+}
+
+.step-card {
+  background: var(--chonta-bg-surface);
+  border: 1px solid var(--chonta-border-subtle);
+  border-radius: var(--chonta-radius-md);
+  padding: 34px;
+  position: relative;
+  box-shadow: var(--chonta-shadow-card);
+  transition: transform 0.25s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+}
+
+.step-badge {
+  display: inline-block;
+  background: var(--chonta-verde-selva);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.step-title {
+  font-family: var(--chonta-font-serif);
+  font-size: 21px;
+  color: var(--chonta-text-main);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.step-text {
+  font-size: 14.5px;
+  color: var(--chonta-text-secondary);
+  line-height: 1.65;
+}
+
+/* CTA CIERRE */
+.closure-box {
+  background: linear-gradient(135deg, var(--chonta-verde-selva) 0%, #15271D 100%);
+  color: #FFFFFF;
+  border-radius: var(--chonta-radius-lg);
+  padding: 68px 44px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.closure-title {
+  font-family: var(--chonta-font-serif);
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 16px;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.closure-desc {
+  font-size: 16.5px;
+  color: #D6E8D8;
+  max-width: 700px;
+  margin: 0 auto 36px;
+  line-height: 1.65;
+}
+
+.btn-cta-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 16.5px;
+  padding: 18px 40px;
+  border-radius: 40px;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.42);
+  transition: all 0.3s ease;
+  min-height: 44px;
+}
+
+.btn-cta-main:hover {
+  background: #20BA5A;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.5);
+}
+
+.btn-cta-main:active {
+  transform: translateY(1px);
+}
+
+/* FOOTER CO-BRANDING */
+footer.showcase-footer {
+  background: var(--chonta-bg-darker);
+  color: var(--chonta-footer-text);
+  padding: 60px 0 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.footer-col h5 {
+  font-family: var(--chonta-font-serif);
+  font-size: 17px;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.footer-col p {
+  line-height: 1.75;
+  color: var(--chonta-footer-text);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--chonta-footer-subtle);
+}
+
+/* BOTÓN FLOTANTE WHATSAPP */
+.btn-floating-whatsapp {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 62px;
+  height: 62px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.48);
+  z-index: 9999;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-floating-whatsapp:hover {
+  transform: scale(1.1) rotate(6deg);
+}
+
+.btn-floating-whatsapp:active {
+  transform: scale(0.95);
+}
+
+.btn-floating-whatsapp svg {
+  width: 32px;
+  height: 32px;
+  fill: #FFFFFF;
+}
